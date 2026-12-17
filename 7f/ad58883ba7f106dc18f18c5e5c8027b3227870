@@ -1,0 +1,19 @@
+.gitignore
+  s_9853d87463489a::t_d569d226643d1c 12-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7fad58883ba7f106dc18f18c5e5c8027b3227870",
+  "prompts": {},
+  "sessions": {
+    "s_9853d87463489a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db7720344ffenS4hYg12S14MXR",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jason Sherron <jsherron@cloudflare.com>"
+    }
+  }
+}

@@ -118,47 +118,33 @@ export function renderHtml(opts: UiOptions): string {
         <label>Workers AI Model</label>
         <select id="model" onchange="onModelChange()">
           <optgroup label="Meta Llama">
-            <option value="@cf/meta/llama-3.2-1b-instruct">Llama 3.2 1B Instruct (Tiniest/Cheapest)</option>
-            <option value="@cf/meta/llama-3.1-8b-instruct-fp8">Llama 3.1 8B FP8</option>
             <option value="@cf/meta/llama-3.2-3b-instruct" selected>Llama 3.2 3B Instruct (Fast)</option>
             <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast">Llama 3.3 70B FP8 Fast</option>
             <option value="@cf/meta/llama-4-scout-17b-16e-instruct">Llama 4 Scout 17B</option>
           </optgroup>
           <optgroup label="Mistral">
             <option value="@cf/mistral/mistral-7b-instruct-v0.2-lora">Mistral 7B v0.2 LoRA</option>
-            <option value="@cf/mistral/mistral-small-3.1-24b-instruct">Mistral Small 3.1 24B</option>
-          </optgroup>
-          <optgroup label="DeepSeek">
-            <option value="@cf/deepseek-ai/deepseek-r1-distill-qwen-32b">DeepSeek R1 Distill Qwen 32B</option>
           </optgroup>
           <optgroup label="Google">
             <option value="@cf/google/gemma-4-26b-a4b-it">Gemma 4 26B IT</option>
-            <option value="@cf/google/gemma-7b-it-lora">Gemma 7B IT LoRA</option>
           </optgroup>
           <optgroup label="Qwen">
-            <option value="@cf/qwen/qwen3-30b-a3b-fp8">Qwen3 30B FP8</option>
-            <option value="@cf/qwen/qwq-32b">QwQ 32B (Reasoning)</option>
             <option value="@cf/qwen/qwen2.5-coder-32b-instruct">Qwen2.5 Coder 32B</option>
           </optgroup>
           <optgroup label="OpenAI">
             <option value="@cf/openai/gpt-oss-20b">GPT-OSS 20B</option>
             <option value="@cf/openai/gpt-oss-120b">GPT-OSS 120B</option>
           </optgroup>
-          <optgroup label="Moonshot">
-            <option value="@cf/moonshotai/kimi-k2.6">Kimi K2.6</option>
-            <option value="@cf/moonshotai/kimi-k2.7-code">Kimi K2.7 Code</option>
-          </optgroup>
           <optgroup label="Other">
             <option value="@cf/zai-org/glm-4.7-flash">GLM 4.7 Flash</option>
             <option value="@cf/ibm-granite/granite-4.0-h-micro">IBM Granite 4.0</option>
-            <option value="@cf/nvidia/nemotron-3-120b-a12b">NVIDIA Nemotron 3 120B</option>
             <option value="custom">Custom model...</option>
           </optgroup>
         </select>
 
         <div id="customModelInput" style="display:none;margin-top:0.75rem">
           <label>Custom model name</label>
-          <input type="text" id="customModel" placeholder="@cf/meta/llama-3.1-8b-instruct">
+          <input type="text" id="customModel" placeholder="@cf/meta/llama-3.2-3b-instruct">
         </div>
 
         <label>Prompt</label>

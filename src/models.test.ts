@@ -20,21 +20,27 @@ const RETIRED = [
   "@cf/nvidia/nemotron-3-120b-a12b",
 ];
 
-// Every source file outside the tests: the Worker, the UI and the traffic
-// scripts. A retired id must not appear in any of them, however it is quoted.
-const SOURCE_DIRS = ["src", "scripts", "scripts/lib"];
-const CALLERS = SOURCE_DIRS.flatMap((dir) =>
-  readdirSync(dir)
-    .filter((f) => /\.(ts|js|sh|mjs|cjs)$/.test(f) && !/\.test\.ts$/.test(f))
-    .map((f) => `${dir}/${f}`),
-);
+// Every source file outside the tests, in both trees at any depth: the
+// Worker, its API helpers, the UI and the traffic scripts. A retired id must
+// not appear in any of them, however it is quoted.
+const walk = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`],
+  );
+const CALLERS = ["src", "scripts"]
+  .flatMap(walk)
+  .filter((f) => /\.(ts|js|sh|mjs|cjs)$/.test(f) && !/\.test\.ts$/.test(f));
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const mentions = (text: string, model: string) =>
   new RegExp(`${escape(model)}(?![A-Za-z0-9.-])`).test(text);
 
 describe("retired Workers AI models", () => {
   const html = renderHtml({ gatewayName: "g", isGateway: true, accessLogoutUrl: "" });
-  const select = html.match(/<select id="model"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "";
+  // Comments removed first, so a commented-out option or group never counts.
+  const select = (html.match(/<select id="model"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "").replace(
+    /<!--[\s\S]*?-->/g,
+    "",
+  );
   const pickerValues = [...select.matchAll(/<option value="(@cf\/[^"]+)"/g)].map((m) => m[1]);
   const groups = [...select.matchAll(/<optgroup\b[^>]*>([\s\S]*?)<\/optgroup>/g)];
   const groupOpens = select.match(/<optgroup\b/g) ?? [];
@@ -67,6 +73,7 @@ describe("retired Workers AI models", () => {
   it("the caller scan covers the Worker, the UI and every traffic script", () => {
     for (const f of [
       "src/index.ts",
+      "src/api/cloudflare.ts",
       "src/ui.ts",
       "scripts/lib/traffic-utils.ts",
       "scripts/traffic.sh",

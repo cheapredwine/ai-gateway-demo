@@ -1,0 +1,29 @@
+src/models.test.ts
+  s_73683a05990ffb::t_2d3becaed3b97f 1,8,23-31,34-36,42-53,57,60-66
+AGENTS.md
+  s_73683a05990ffb::t_4d1833254cb617 176,259
+README.md
+  s_73683a05990ffb::t_6f3edbc8ad45c5 133
+scripts/multi-agent-traffic.sh
+  s_73683a05990ffb::t_a230629e5f965e 64-67
+scripts/traffic-snippet.js
+  s_73683a05990ffb::t_82efa980740973 10-13
+scripts/traffic.sh
+  s_73683a05990ffb::t_7c3df6fc30467d 24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6422172bc1ccd9a2c8f4fefe69a2e6df008773c3",
+  "prompts": {},
+  "sessions": {
+    "s_73683a05990ffb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d72c8676cffeeEfvVoAPaPChP7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jason Sherron <jsherron@cloudflare.com>"
+    }
+  }
+}

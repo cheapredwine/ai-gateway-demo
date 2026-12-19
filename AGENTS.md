@@ -173,7 +173,7 @@ Headers:
   cf-aig-cache-ttl: {seconds}     (optional)
   cf-aig-metadata: {json}        (optional)
 Body:
-  { model: "workers-ai/@cf/meta/llama-3.1-8b-instruct-fp8", messages: [...] }
+  { model: "workers-ai/@cf/meta/llama-3.2-3b-instruct", messages: [...] }
 ```
 
 - Uses the AI Gateway custom domain directly
@@ -256,7 +256,7 @@ UI feedback details (tuned after user feedback that the first version felt slugg
 
 ### Model Selector
 
-- 20+ pre-populated Workers AI models organized by provider (Meta, Mistral, DeepSeek, Google, Qwen, OpenAI, Moonshot, Other)
+- 10 pre-populated Workers AI models organized by provider (Meta, Mistral, Google, Qwen, OpenAI, Other); models Workers AI retired are removed, and `src/models.test.ts` keeps them out
 - "Custom model..." option reveals text input for any `@cf/` model
 - Model value sent directly to Workers AI API — must use valid `@cf/` prefix
 

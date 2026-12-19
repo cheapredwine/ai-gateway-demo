@@ -29,18 +29,19 @@ const walk = (dir: string): string[] =>
   );
 const CALLERS = ["src", "scripts"]
   .flatMap(walk)
-  .filter((f) => /\.(ts|js|sh|mjs|cjs)$/.test(f) && !/\.test\.ts$/.test(f));
+  .filter((f) => /\.(ts|js|sh|mjs|cjs)$/.test(f) && !f.endsWith(".test.ts"));
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const mentions = (text: string, model: string) =>
   new RegExp(`${escape(model)}(?![A-Za-z0-9.-])`).test(text);
 
 describe("retired Workers AI models", () => {
   const html = renderHtml({ gatewayName: "g", isGateway: true, accessLogoutUrl: "" });
-  // Comments removed first, so a commented-out option or group never counts.
-  const select = (html.match(/<select id="model"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "").replace(
-    /<!--[\s\S]*?-->/g,
-    "",
-  );
+  // Comments removed from the whole page first, so neither a commented-out
+  // option or group nor a commented "</select>" can change what is checked.
+  const select =
+    html
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .match(/<select id="model"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? "";
   const pickerValues = [...select.matchAll(/<option value="(@cf\/[^"]+)"/g)].map((m) => m[1]);
   const groups = [...select.matchAll(/<optgroup\b[^>]*>([\s\S]*?)<\/optgroup>/g)];
   const groupOpens = select.match(/<optgroup\b/g) ?? [];

@@ -1,0 +1,19 @@
+src/models.test.ts
+  s_73683a05990ffb::t_c0ed58c448fc2b 32,39-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ac7aa9daf892b6dc1d9ad9838fc8970eecda394e",
+  "prompts": {},
+  "sessions": {
+    "s_73683a05990ffb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d72c8676cffeeEfvVoAPaPChP7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jason Sherron <jsherron@cloudflare.com>"
+    }
+  }
+}

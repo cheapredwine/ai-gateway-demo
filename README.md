@@ -306,7 +306,8 @@ Worker starts on `http://localhost:8787`.
 ```
 ai-gateway-demo/
 ├── .github/workflows/
-│   └── ci.yml                     # lint (oxlint + tsc) + format:check (oxfmt) + test on push/PR
+│   ├── verify.yml                 # types + lint (oxlint + tsc) + format:check (oxfmt) + test on push/PR
+│   └── smoke.yml                  # weekly check that the live demo answers
 ├── src/
 │   ├── index.ts                   # Hono Worker (routing + API handlers)
 │   ├── index.test.ts              # Vitest tests

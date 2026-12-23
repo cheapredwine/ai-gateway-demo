@@ -302,7 +302,7 @@ npm run format:check # oxfmt --check
 npm test
 ```
 
-Tests use Vitest with a mock KV implementation and mocked `fetch` for upstream API calls. No Workers runtime or live Cloudflare API needed for unit tests. CI (`.github/workflows/ci.yml`) runs lint + tests on push/PR.
+Tests use Vitest with a mock KV implementation and mocked `fetch` for upstream API calls. No Workers runtime or live Cloudflare API needed for unit tests. CI (`.github/workflows/verify.yml`, Node 24) regenerates the Worker types from the example config, then runs `npm run verify` (lint with typecheck, format check, tests) on push/PR; `deployed-smoke` (`smoke.yml`) checks the live URL weekly.
 
 Key test coverage:
 
@@ -337,7 +337,7 @@ npm run deploy
 - Identity-Aware Gateway requires a custom domain and Cloudflare Access (not configurable through this Worker)
 - WARP seamless auth requires same-org WARP enrollment; cross-org shows OTP page instead
 - Access logout race condition: immediate re-login after logout can fail; 2s delay in the client-side logout handles this
-- Requires Node.js 22+ (wrangler 4.x's own requirement) — CI runs on Node 22
+- Requires Node.js 22+ (wrangler 4.x's own requirement); CI runs on Node 24 (Maintenance LTS), and `.nvmrc` pins 24 locally
 - `wrangler.toml`/`wrangler.toml.example` ordering gotcha: `routes` must stay a top-level key, before any `[table]` header (`[observability]`, `[vars]`, `[[kv_namespaces]]`). TOML absorbs unbracketed keys into whichever table header precedes them — putting `[observability]` before `routes` silently drops the custom-domain routes on deploy with no error, only a warning (`Unexpected fields found in observability field: routes`). Hit and fixed this once already; keep `routes` first.
 - Workers AI models get deprecated and removed (HTTP 410) without much notice — if traffic generation suddenly 410s, check the model against `GET /accounts/{id}/ai/models/search` before assuming the Worker/gateway/Access is broken
 - See Security above for the admin-endpoint auth model and the accepted dev-tooling `npm audit` residual

@@ -1,0 +1,30 @@
+package.json
+  s_73683a05990ffb::t_995e25c7edac23 17
+README.md
+  s_73683a05990ffb::t_40380272339674 309-310
+.nvmrc
+  s_73683a05990ffb::t_e93ae15db9afe6 1
+AGENTS.md
+  s_73683a05990ffb::t_2f52ec9a082e83 305
+  s_73683a05990ffb::t_e0750ddd4a0afb 340
+.github/workflows/verify.yml
+  s_73683a05990ffb::t_aafcb7e3f4b88a 15,18-26
+TODO.md
+  s_73683a05990ffb::t_daf91b36440c21 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d91dfe1b122175f5e60e319b2463eebf4c09ec04",
+  "prompts": {},
+  "sessions": {
+    "s_73683a05990ffb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d72c8676cffeeEfvVoAPaPChP7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jason Sherron <jsherron@cloudflare.com>"
+    }
+  }
+}
